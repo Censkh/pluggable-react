@@ -1,0 +1,58 @@
+{
+  "name": "pluggable-react",
+  "version": "0.1.0",
+  "description": "Create React components that can be overridden globally or via context",
+  "main": "cjs/index.js",
+  "types": "esm/index.d.ts",
+  "module": "esm/index.js",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "import": "./esm/index.js",
+      "require": "./cjs/index.js",
+      "types": "./esm/index.d.ts"
+    }
+  },
+  "scripts": {
+    "prepublishOnly": "npm run check:fix && npm run build",
+    "test": "bun test",
+    "check:fix": "tsc --noEmit --project tsconfig.json && npx @biomejs/biome check --write .",
+    "check": "tsc --noEmit --project tsconfig.json && npx @biomejs/biome check .",
+    "cleanup": "rimraf esm cjs",
+    "build": "npm run cleanup && npm run build:esm && npm run build:cjs",
+    "build:esm": "tsc --module es2015 --target es2016 --outDir esm --preserveWatchOutput",
+    "build:cjs": "tsc --module commonjs --target es5 --outDir cjs --preserveWatchOutput"
+  },
+  "keywords": [
+    "react",
+    "components",
+    "pluggable",
+    "override",
+    "context",
+    "dependency-injection",
+    "design-system"
+  ],
+  "author": "James Waterhouse <09jwater@gmail.com>",
+  "license": "MIT",
+  "files": [
+    "LICENSE",
+    "README.md",
+    "esm/",
+    "cjs/"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Censkh/pluggable-react"
+  },
+  "peerDependencies": {
+    "react": ">=18.0.0"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.4.5",
+    "@types/node": "25.3.3",
+    "@types/react": "19.2.14",
+    "react": "^19.0.0",
+    "rimraf": "^6.0.0",
+    "typescript": "^5.8.3"
+  }
+}
